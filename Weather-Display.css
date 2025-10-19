@@ -1,0 +1,164 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Khmer&display=swap');
+
+:root {
+  --bg-color: #ffffffdd;
+  --text-color: #333;
+  --accent: #0288d1;
+  --button-bg: #0288d1;
+  --button-text: white;
+}
+
+body.dark {
+  --bg-color: #1e1e2f;
+  --text-color: #f0f0f0;
+  --accent: #66ccff;
+  --button-bg: #333;
+  --button-text: #ffffff;
+  background: linear-gradient(135deg, #101720, #202c38);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Noto Sans Khmer', Arial, sans-serif;
+  background: linear-gradient(135deg, #74ebd5, #9face6);
+  padding: 40px 20px;
+  color: var(--text-color);
+  transition: 0.3s ease;
+}
+
+.container {
+  max-width: 550px;
+  margin: auto;
+  background: var(--bg-color);
+  padding: 30px;
+  border-radius: 16px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  backdrop-filter: blur(10px);
+  transition: 0.3s ease;
+}
+
+h1 {
+  font-size: 28px;
+  margin-bottom: 20px;
+  color: var(--accent);
+}
+
+.search-box {
+  display: flex;
+  gap: 10px;
+  margin: 20px 0;
+}
+
+input[type="text"] {
+  flex: 1;
+  padding: 12px;
+  border: 2px solid var(--accent);
+  border-radius: 8px;
+  font-size: 16px;
+  outline: none;
+}
+
+button {
+  padding: 12px 16px;
+  background-color: var(--button-bg);
+  color: var(--button-text);
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+button:hover {
+  background-color: var(--accent);
+}
+
+.weather-card, .forecast-card {
+  padding: 20px;
+  background: #e3f2fd;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  text-align: left;
+  animation: fadeIn 0.6s ease;
+}
+
+.weather-card.dark,
+.forecast-card.dark {
+  background: #2a3b4c;
+}
+
+.weather-card h2 {
+  font-size: 22px;
+  color: var(--accent);
+}
+
+#map {
+  height: 300px;
+  border-radius: 12px;
+  margin-top: 10px;
+}
+
+/* Toggle switch */
+.toggle-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 50px;
+  height: 26px;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #999;
+  transition: 0.4s;
+  border-radius: 26px;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 18px;
+  width: 18px;
+  left: 4px;
+  bottom: 4px;
+  background-color: white;
+  transition: 0.4s;
+  border-radius: 50%;
+}
+
+input:checked + .slider {
+  background-color: #66ccff;
+}
+
+input:checked + .slider:before {
+  transform: translateX(24px);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}

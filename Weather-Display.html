@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>កម្មវិធីព្យាករអាកាសធាតុ</title>
+
+  <!-- PWA Manifest -->
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0288d1" />
+
+  <!-- CSS and Leaflet -->
+  <link rel="stylesheet" href="Weather-Display.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+</head>
+<body>
+  <!-- Animated Weather Background -->
+  <div id="background-overlay"></div>
+
+  <div class="container">
+    <h1>កម្មវិធីព្យាករអាកាសធាតុ</h1>
+
+    <!-- Dark Mode Toggle -->
+    <div class="toggle-container">
+      <label class="switch">
+        <input type="checkbox" id="darkModeToggle" onchange="toggleDarkMode()" />
+        <span class="slider"></span>
+      </label> 
+      <span>ចាល​របៀប​រាត្រី</span>
+    </div>
+
+    <!-- Auto Location -->
+    <button onclick="getLocationWeather()">📍 ទីតាំងបច្ចុប្បន្ន</button>
+
+    <!-- Manual Search -->
+    <div class="search-box">
+      <input type="text" id="cityInput" placeholder="បញ្ចូលឈ្មោះទីក្រុង..." />
+      <button onclick="getWeather()">🔍 ពិនិត្យ</button>
+    </div>
+
+    <!-- Results -->
+    <div id="weatherResult" class="weather-card"></div>
+    <div id="forecast" class="forecast-card"></div>
+    <div id="map" class="map-container"></div>
+  </div>
+
+  <!-- JS Files -->
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <script src="Weather-Display.js"></script>
+</body>
+</html>
